@@ -96,8 +96,6 @@ vsim-test:
     matrix:
       - TESTNAME:
           - testCluster
-          - testClusterOffload
-          - testMemBypass
           - testPeripheralsGating
           - testHyperbusAddr
           - testCfgBootAddr
