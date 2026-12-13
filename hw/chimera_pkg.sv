@@ -181,13 +181,13 @@ ExtClusters
     cfg.Usb = 0;
     // LLC Config
     // 64 KiB (8 way-set associative, 128 lines, 64B line size)
-    cfg.LlcNotBypass      = 1;
-    cfg.LlcOutConnect     = 1;
-    cfg.LlcSetAssoc       = 8;
-    cfg.LlcNumLines       = 128;
-    cfg.LlcNumBlocks      = 8;
+    cfg.LlcNotBypass = 1;
+    cfg.LlcOutConnect = 1;
+    cfg.LlcSetAssoc = 8;
+    cfg.LlcNumLines = 128;
+    cfg.LlcNumBlocks = 8;
     cfg.LlcOutRegionStart = HyperbusRegionStart;
-    cfg.LlcOutRegionEnd   = HyperbusRegionEnd;
+    cfg.LlcOutRegionEnd = HyperbusRegionEnd;
 
     // AXI CFG
     cfg.AxiMstIdWidth = 2;

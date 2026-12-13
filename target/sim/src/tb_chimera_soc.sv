@@ -62,15 +62,11 @@ module tb_chimera_soc
       for (longint i = 0; i <= sec_len; i += riscv::XLEN / 8) begin
         bit checkpoint = (i != 0 && i % 512 == 0);
         //if (checkpoint)
-          $display(
-              "%0t ns [FAST PRELOAD] - %0d/%0d bytes (%0d%%)",
-              $time,
-              i,
-              sec_len,
-              i * 100 / (sec_len > 1 ? sec_len - 1 : 1)
-          );
+        $display("%0t ns [FAST PRELOAD] - %0d/%0d bytes (%0d%%)", $time, i, sec_len,
+                 i * 100 / (sec_len > 1 ? sec_len - 1 : 1));
         @(posedge fix.vip.soc_clk);
-        force_write((sec_addr + i), {bf[i+7], bf[i+6], bf[i+5], bf[i+4], bf[i+3], bf[i+2], bf[i+1], bf[i]});
+        force_write((sec_addr + i), {
+                    bf[i+7], bf[i+6], bf[i+5], bf[i+4], bf[i+3], bf[i+2], bf[i+1], bf[i]});
       end
     end
     @(posedge fix.vip.soc_clk);

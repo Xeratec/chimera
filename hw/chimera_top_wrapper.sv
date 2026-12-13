@@ -391,7 +391,7 @@ module chimera_top_wrapper
   );
 
   // Generate indices and get maps for all ports
-  localparam axi_in_t AxiIn = gen_axi_in(ChsCfg);
+  localparam axi_in_t  AxiIn  = gen_axi_in(ChsCfg);
   localparam axi_out_t AxiOut = gen_axi_out(ChsCfg);
 
   // ---------------------------------------
