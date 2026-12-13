@@ -17,7 +17,7 @@ dependencies:
   idma:                     { git: "https://github.com/pulp-platform/iDMA.git",               version: 0.6.5 }
   memory_island:            { git: "https://github.com/pulp-platform/memory_island.git",      rev: d072ba0945adad5ccd0af2d4604abe57c1058252 } # main
   apb:                      { git: "https://github.com/pulp-platform/apb.git",                version: 0.2.4 }
-  hyperbus:                 { git: "https://github.com/pulp-platform/hyperbus.git",           version : 0.0.9 }
+  hyperbus:                 { git: "https://github.com/pulp-platform/hyperbus.git",           rev: 841deb9d821b63bf05a1c85d3a4746352a8bcae2 } # 0.0.9 + HyperRAM model from the nonfree repo
   tech_cells_generic:       { git: "https://github.com/pulp-platform/tech_cells_generic.git", version: 0.2.12 }
 
 export_include_dirs:
