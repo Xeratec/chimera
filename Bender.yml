@@ -11,11 +11,11 @@ package:
 dependencies:
   register_interface:       { git: "https://github.com/pulp-platform/register_interface.git", version: 0.4.7 }
   axi:                      { git: "https://github.com/pulp-platform/axi.git",                rev: bd1abffc0812f8170902e5fb93142c7785c0b8c1 } # multicast branch
-  cheshire:                 { git: "https://github.com/pulp-platform/cheshire.git",           rev: wiesep/chimera-main }
+  cheshire:                 { git: "https://github.com/pulp-platform/cheshire.git",           rev: b34d22838ed54b8f4f941f4eabb6a15ca29192a0 } # "Fix CVA6 Stall error"
   snitch_cluster:           { git: "https://github.com/pulp-platform/snitch_cluster.git",     rev: 5b2fccd96c42812774c20ab2f9b811e164809789 } # main branch from 22.09.25 commit "treewide: Bump AXI after rebase"
   common_cells:             { git: "https://github.com/pulp-platform/common_cells.git",       version: 1.40.0 }
   idma:                     { git: "https://github.com/pulp-platform/iDMA.git",               version: 0.6.5 }
-  memory_island:            { git: "https://github.com/pulp-platform/memory_island.git",      rev: main }
+  memory_island:            { git: "https://github.com/pulp-platform/memory_island.git",      rev: d072ba0945adad5ccd0af2d4604abe57c1058252 } # main
   apb:                      { git: "https://github.com/pulp-platform/apb.git",                version: 0.2.4 }
   hyperbus:                 { git: "https://github.com/pulp-platform/hyperbus.git",           version : 0.0.9 }
   tech_cells_generic:       { git: "https://github.com/pulp-platform/tech_cells_generic.git", version: 0.2.12 }
