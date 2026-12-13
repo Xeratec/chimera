@@ -415,45 +415,7 @@ module chimera_top_wrapper
   );
 
 
-  // Slave CDC parameters
-  localparam int unsigned AxiSlvIdWidth = ChsCfg.AxiMstIdWidth + $clog2(AxiIn.num_in);
-  localparam int unsigned ChimeraAxiSlvAwWidth = (2 ** LogDepth) * axi_pkg::aw_width(
-      ChsCfg.AddrWidth, AxiSlvIdWidth, ChsCfg.AxiUserWidth
-  );
-  localparam int unsigned ChimeraAxiSlvWWidth = (2 ** LogDepth) * axi_pkg::w_width(
-      ChsCfg.AxiDataWidth, ChsCfg.AxiUserWidth
-  );
-  localparam int unsigned ChimeraAxiSlvBWidth = (2 ** LogDepth) * axi_pkg::b_width(
-      AxiSlvIdWidth, ChsCfg.AxiUserWidth
-  );
-  localparam int unsigned ChimeraAxiSlvArWidth = (2 ** LogDepth) * axi_pkg::ar_width(
-      ChsCfg.AddrWidth, AxiSlvIdWidth, ChsCfg.AxiUserWidth
-  );
-  localparam int unsigned ChimeraAxiSlvRWidth = (2 ** LogDepth) * axi_pkg::r_width(
-      ChsCfg.AxiDataWidth, AxiSlvIdWidth, ChsCfg.AxiUserWidth
-  );
-
-  // Master CDC parameters
-  localparam int unsigned ChimeraAxiMstAwWidth = (2 ** LogDepth) * axi_pkg::aw_width(
-      ChsCfg.AddrWidth, ChsCfg.AxiMstIdWidth, ChsCfg.AxiUserWidth
-  );
-  localparam int unsigned ChimeraAxiMstWWidth = (2 ** LogDepth) * axi_pkg::w_width(
-      ChsCfg.AxiDataWidth, ChsCfg.AxiUserWidth
-  );
-  localparam int unsigned ChimeraAxiMstBWidth = (2 ** LogDepth) * axi_pkg::b_width(
-      ChsCfg.AxiMstIdWidth, ChsCfg.AxiUserWidth
-  );
-  localparam int unsigned ChimeraAxiMstArWidth = (2 ** LogDepth) * axi_pkg::ar_width(
-      ChsCfg.AddrWidth, ChsCfg.AxiMstIdWidth, ChsCfg.AxiUserWidth
-  );
-  localparam int unsigned ChimeraAxiMstRWidth = (2 ** LogDepth) * axi_pkg::r_width(
-      ChsCfg.AxiDataWidth, ChsCfg.AxiMstIdWidth, ChsCfg.AxiUserWidth
-  );
-
-  // LLC CDC async-bus widths. The channel/ID widths are single-sourced from the
-  // `axi_llc_*` types emitted by `CHESHIRE_TYPEDEF_ALL` above (instead of
-  // recomputing them with axi_pkg::*_width). The `(2**LogDepth)` factor is the
-  // depth of the axi_cdc gray-coded FIFO exposed on the async data buses.
+  // LLC CDC bus widths: the CHESHIRE_TYPEDEF_ALL channel types times the CDC FIFO depth
   localparam int unsigned ChimeraAxiLlcIdWidth = $bits(axi_llc_id_t);
   localparam int unsigned ChimeraAxiLlcArWidth = (2 ** LogDepth) * $bits(axi_llc_ar_chan_t);
   localparam int unsigned ChimeraAxiLlcAwWidth = (2 ** LogDepth) * $bits(axi_llc_aw_chan_t);
