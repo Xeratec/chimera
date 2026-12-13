@@ -134,12 +134,12 @@ ExtClusters
   // Size of memory island: MemIslNumWideBanks * MemIslNarrowToWideFactor * MemIslWordsPerBank * <BytesPerWord>
   // with BytesPerWord = cfg.AxiDataWidth / 8
   localparam aw_bt MemIslAxiMstIdWidth = 1;
-  localparam byte_bt MemIslNarrowToWideFactor = 16;  // 32 bit (narrow) vs. 512 bit (wide)
+  localparam byte_bt MemIslNarrowToWideFactor = 16;  // 64 bit (narrow) vs. 1024 bit (wide)
   localparam byte_bt MemIslNarrowPorts = 1;
   localparam byte_bt MemIslWidePorts = $countones(ChimeraClusterCfg.hasWideMasterPort);
   localparam byte_bt MemIslNumWideBanks = 2;
   localparam shrt_bt MemIslWordsPerBank = 1024;
-  // WIESEP: Memory Island size = 16 * 2 * 4096 * 32 bit = 512 KB
+  // WIESEP: Memory Island size = 16 * 2 * 1024 * 64 bit = 256 KiB
 
 
   localparam doub_bt HyperbusRegionLength = 64'h1_0000_0000;
